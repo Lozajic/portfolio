@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>O nama | Ivan Ložajić &amp; Petar Tonić</title>
+  <meta name="description" content="O nama – Ivan Ložajić i Petar Tonić. Ko smo, kako radimo i šta smo naučili kroz projekat." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body>
+  <header class="site-header border-bottom">
+    <nav class="navbar navbar-expand-lg container py-3">
+      <a class="navbar-brand fw-bold" href="index.html">Ivan Ložajić &amp; Petar Tonić</a>
+
+      <button class="navbar-toggler" type="button" id="menuBtn" aria-label="Otvori meni" aria-controls="navMenu" aria-expanded="false">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="about.html">O meni</a></li>
+          <li class="nav-item"><a class="nav-link" href="hobbies.html">Interesovanja</a></li>
+          <li class="nav-item"><a class="nav-link" href="projects.html">Projekti</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Kontakt</a></li>
+        </ul>
+
+        <div class="d-flex ms-lg-3 mt-3 mt-lg-0">
+          <button class="btn btn-outline-primary btn-sm" id="themeToggle" type="button">
+            Tema: <span id="themeLabel">Light</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container py-5">
+    <!-- Naslov + kratka priča -->
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-7">
+        <h1 class="fw-bold mb-3">O nama</h1>
+        <p class="lead">
+          Mi smo Ivan Ložajić i Petar Tonić. Ovaj sajt je nastao kao projekat iz Klijentskih tehnologija,
+          ali nam je cilj bio da izgleda kao pravi portfolio: čist dizajn, jasna struktura i funkcionalnosti
+          koje imaju smisla.
+        </p>
+        <p class="text-muted mb-0">
+          Nismo hteli “još jedan template”, već nešto što pokazuje da razumemo osnove front-enda:
+          semantički HTML, uredan CSS i JavaScript koji stvarno koristi korisniku.
+        </p>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card">
+          <div class="card-body">
+            <h2 class="h5 fw-bold mb-3">Kratko &amp; jasno</h2>
+            <ul class="list-unstyled mb-0">
+              <li class="mb-2"><strong>Autori:</strong> Ivan Ložajić i Petar Tonić</li>
+              <li class="mb-2"><strong>Tehnologije:</strong> HTML, CSS, JavaScript, Bootstrap</li>
+              <li class="mb-2"><strong>Funkcije:</strong> theme toggle, filter, validacija forme</li>
+              <li class="mb-0"><strong>Objava:</strong> GitHub Pages</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-5">
+
+    <!-- Podela uloga -->
+    <h2 class="h4 fw-bold mb-3">Kako smo podelili posao</h2>
+    <p class="text-muted mb-4">
+      Radili smo kao mini tim: dogovor oko strukture, pa podela zadataka da sve ide brže i urednije.
+    </p>
+
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="h5 fw-bold mb-2">Ivan Ložajić</h3>
+            <p class="text-muted mb-3">Fokus: struktura stranica, layout i vizuelna doslednost.</p>
+            <ul class="mb-0">
+              <li>Struktura i navigacija (semantički HTML)</li>
+              <li>Grid raspored i responsivnost</li>
+              <li>Ujednačen izgled komponenti (kartice, spacing, tipografija)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="h5 fw-bold mb-2">Petar Tonić</h3>
+            <p class="text-muted mb-3">Fokus: interakcije, ponašanje UI-a i “detalji koji prave razliku”.</p>
+            <ul class="mb-0">
+              <li>JS funkcionalnosti (theme toggle, filter)</li>
+              <li>Validacija kontakt forme</li>
+              <li>Poliranje UX-a (stanja dugmadi, poruke, sitne animacije)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-5">
+
+    <!-- Šta smo naučili -->
+    <h2 class="h4 fw-bold mb-3">Šta smo naučili kroz projekat</h2>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="feature card h-100">
+          <div class="card-body">
+            <h3 class="h5 fw-bold">Uredan kod</h3>
+            <p class="mb-0">Lakše je održavati sajt kad su fajlovi jasno organizovani i sve je čitljivo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="feature card h-100">
+          <div class="card-body">
+            <h3 class="h5 fw-bold">Responzivnost</h3>
+            <p class="mb-0">Sajt mora da izgleda dobro na telefonu — tu se vidi da li je layout stvarno dobar.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="feature card h-100">
+          <div class="card-body">
+            <h3 class="h5 fw-bold">JS “sa razlogom”</h3>
+            <p class="mb-0">Ne treba 20 efekata — dovoljno je par funkcija koje poboljšaju iskustvo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-5">
+
+    <!-- Skills / badge sekcija -->
+    <h2 class="h4 fw-bold mb-3">Veštine koje se vide na sajtu</h2>
+    <p class="text-muted mb-3">Ovo je ono što profesor može odmah da proveri kroz stranice i kod.</p>
+
+    <div class="d-flex flex-wrap gap-2">
+      <span class="badge text-bg-light border">Semantički HTML</span>
+      <span class="badge text-bg-light border">CSS layout &amp; tipografija</span>
+      <span class="badge text-bg-light border">Media queries</span>
+      <span class="badge text-bg-light border">DOM manipulacija</span>
+      <span class="badge text-bg-light border">Event listener</span>
+      <span class="badge text-bg-light border">Validacija forme</span>
+      <span class="badge text-bg-light border">Bootstrap grid</span>
+      <span class="badge text-bg-light border">Green web (manje fajlova)</span>
+    </div>
+
+    <!-- CTA (kratko) -->
+    <div class="card mt-5">
+      <div class="card-body d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+          <h2 class="h5 fw-bold mb-1">Hoćeš da vidiš konkretno?</h2>
+          <p class="text-muted mb-0">Pogledaj Projects (filter) i Contact (validacija forme).</p>
+        </div>
+        <div class="d-flex gap-2">
+          <a class="btn btn-primary" href="projects.html">Projekti</a>
+          <a class="btn btn-outline-primary" href="contact.html">Kontakt</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-top">
+    <div class="container py-4 d-flex flex-wrap justify-content-between gap-2">
+      <span class="text-muted small">© <span id="year"></span> Ivan Ložajić &amp; Petar Tonić</span>
+      <span class="text-muted small">O nama</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+</body>
+</html>

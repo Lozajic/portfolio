@@ -1,0 +1,295 @@
+/* =========================
+   Modern clean UI (Bootstrap-friendly)
+   POPRAVKA: bolja čitljivost teksta u karticama/pravougaonicima
+   Autori: Ivan Ložajić & Petar Tonić
+   ========================= */
+
+:root{
+  --bg: #0b1020;
+  --bg2: #0f172a;
+
+  /* POPRAVKA: kartice manje providne => veći kontrast */
+  --card: rgba(255,255,255,0.10);
+  --card2: rgba(255,255,255,0.14);
+
+  --text: #f5f6f8;
+  --muted: rgba(245,246,248,0.88);   /* jači muted da se vidi u karticama */
+  --border: rgba(255,255,255,0.18);
+
+  --primary: #a78bfa;
+  --primary2:#34d399;
+  --ring: rgba(167,139,250,.35);
+
+  --radius: 18px;
+  --shadow: 0 12px 30px rgba(0,0,0,.35);
+  --shadow2: 0 10px 24px rgba(0,0,0,.25);
+}
+
+/* Light tema */
+[data-theme="light"]{
+  --bg: #f7fafc;
+  --bg2:#eef2ff;
+
+  --card: rgba(17,24,39,0.05);
+  --card2: rgba(17,24,39,0.08);
+
+  --text: #0f172a;
+  --muted: rgba(15,23,42,0.78);
+  --border: rgba(15,23,42,0.14);
+
+  --primary: #4f46e5;
+  --primary2:#16a34a;
+  --ring: rgba(79,70,229,.25);
+
+  --shadow: 0 12px 26px rgba(15,23,42,.12);
+  --shadow2: 0 10px 20px rgba(15,23,42,.10);
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+
+body{
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(900px 500px at 10% 10%, rgba(167,139,250,.22), transparent 55%),
+    radial-gradient(800px 520px at 90% 20%, rgba(52,211,153,.16), transparent 55%),
+    linear-gradient(180deg, var(--bg), var(--bg2));
+}
+
+/* Tipografija (green-friendly) */
+body, .btn, .form-control{
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+a{ color: var(--text); text-decoration: none; }
+a:hover{ opacity: .95; }
+
+code{
+  background: var(--card2);
+  padding: 2px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+/* Header / Navbar */
+.site-header{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(0,0,0,0.14);
+  border-bottom: 1px solid var(--border) !important;
+}
+[data-theme="light"] .site-header{
+  background: rgba(255,255,255,0.60);
+}
+
+.navbar-brand{ letter-spacing: .2px; }
+
+/* Nav linkovi */
+.navbar .nav-link{
+  opacity: 1;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: .45rem .8rem;
+  transition: all .15s ease;
+}
+.navbar .nav-link:hover{
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.navbar .nav-link.active{
+  color: var(--text);
+  background: linear-gradient(135deg, rgba(167,139,250,.22), rgba(52,211,153,.12));
+  border: 1px solid var(--border);
+  font-weight: 700;
+}
+
+/* Hero */
+.hero{
+  position: relative;
+  overflow: hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background:
+    radial-gradient(600px 250px at 20% 30%, rgba(167,139,250,.16), transparent 60%),
+    radial-gradient(520px 260px at 80% 20%, rgba(52,211,153,.12), transparent 60%);
+  pointer-events:none;
+}
+.hero .container{ position: relative; }
+
+.lead{ color: var(--muted); }
+
+/* Cards */
+.card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow2);
+}
+
+/* POPRAVKA: jači tekst unutar kartica */
+.card,
+.card .card-body,
+.card h1, .card h2, .card h3, .card h4, .card h5, .card h6{
+  color: var(--text);
+}
+.card p,
+.card li,
+.card .list-unstyled li{
+  color: var(--muted);
+}
+
+.card .card-body{ padding: 1.25rem; }
+
+.feature.card{
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.feature.card:hover{
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+/* Buttons */
+.btn{
+  border-radius: 999px;
+  padding: .55rem 1rem;
+  border-width: 1px;
+  transition: transform .08s ease, box-shadow .15s ease, opacity .15s ease;
+}
+.btn:active{ transform: translateY(1px); }
+
+.btn-primary{
+  background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 65%, #000 35%));
+  border: 1px solid rgba(255,255,255,0.16);
+  box-shadow: 0 10px 24px rgba(167,139,250,.18);
+}
+[data-theme="light"] .btn-primary{
+  border: 1px solid rgba(15,23,42,0.10);
+}
+
+.btn-outline-primary{
+  color: var(--text);
+  border: 1px solid var(--border);
+  background: transparent;
+}
+.btn-outline-primary:hover{
+  background: var(--card2);
+  border-color: rgba(255,255,255,0.20);
+}
+
+/* Badges */
+.badge.text-bg-light.border{
+  background: var(--card2) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 999px;
+  padding: .45rem .6rem;
+}
+
+/* Galerija */
+.bg-soft{
+  background: var(--card2);
+  border: 1px dashed var(--border);
+}
+.img-cover{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.01);
+}
+
+/* Forms */
+.form-control{
+  background: rgba(0,0,0,0.10);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 14px;
+  padding: .7rem .85rem;
+}
+[data-theme="light"] .form-control{
+  background: rgba(255,255,255,0.86);
+}
+
+.form-control:focus{
+  border-color: var(--primary);
+  box-shadow: 0 0 0 .25rem var(--ring);
+}
+
+.form-label{ color: var(--text); }
+.text-muted{ color: var(--muted) !important; }
+
+/* Validacija */
+.is-valid{ border-color: rgba(52,211,153,.70) !important; }
+.is-invalid{ border-color: rgba(248,113,113,.85) !important; }
+
+/* Footer */
+footer{
+  background: rgba(0,0,0,0.14);
+  border-top: 1px solid var(--border) !important;
+}
+[data-theme="light"] footer{
+  background: rgba(255,255,255,0.60);
+}
+
+/* Accessibility */
+.skip-link{
+  position: absolute;
+  left: -999px;
+  top: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--primary2));
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 999px;
+  z-index: 9999;
+}
+.skip-link:focus{ left: 10px; }
+
+/* Responzivno */
+@media (max-width: 576px){
+  .hero .display-5{ font-size: 2.15rem; }
+  .navbar-brand{ font-size: 1.05rem; }
+  .container{ padding-left: 18px; padding-right: 18px; }
+  .card .card-body{ padding: 1rem; }
+}
+
+/* ===== Home extra UI (progress + back-to-top) ===== */
+#scrollProgress{
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--primary2));
+  z-index: 9999;
+}
+
+.back-to-top{
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card2);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow2);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: all .15s ease;
+}
+.back-to-top.show{
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}

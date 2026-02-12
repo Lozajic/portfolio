@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projekti | Ivan Ložajić &amp; Petar Tonić</title>
+  <meta name="description" content="Projekti – portfolio sa funkcionalnostima u JavaScript-u i Bootstrap 5." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body>
+  <header class="site-header border-bottom">
+    <nav class="navbar navbar-expand-lg container py-3">
+      <a class="navbar-brand fw-bold" href="index.html">Ivan Ložajić &amp; Petar Tonić</a>
+
+      <button class="navbar-toggler" type="button" id="menuBtn" aria-label="Otvori meni" aria-controls="navMenu" aria-expanded="false">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">O meni</a></li>
+          <li class="nav-item"><a class="nav-link" href="hobbies.html">Interesovanja</a></li>
+          <li class="nav-item"><a class="nav-link active" href="projects.html">Projekti</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Kontakt</a></li>
+        </ul>
+
+        <div class="d-flex ms-lg-3 mt-3 mt-lg-0">
+          <button class="btn btn-outline-primary btn-sm" id="themeToggle" type="button">
+            Tema: <span id="themeLabel">Light</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container py-5">
+    <!-- Header sekcija -->
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-8">
+        <h1 class="fw-bold mb-2">Projekti</h1>
+        <p class="lead mb-0">
+          Ovde su prikazani delovi sajta i funkcionalnosti koje smo implementirali.
+          Kartice su organizovane po kategorijama (Web / Dizajn / JavaScript).
+        </p>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card">
+          <div class="card-body">
+            <h2 class="h6 fw-bold mb-2">Brzi pregled</h2>
+            <ul class="list-unstyled mb-0 text-muted">
+              <li class="mb-1">✅ Multi-page sajt (5 strana)</li>
+              <li class="mb-1">✅ Bootstrap 5 grid i komponente</li>
+              <li class="mb-1">✅ JS: tema, filter, validacija</li>
+              <li class="mb-0">✅ Green web: manje fajlova, WebP</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-5">
+
+    <!-- Filter bar -->
+    <div class="row g-3 align-items-center mb-3">
+      <div class="col-lg-6">
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-sm btn-primary" data-filter="all">Sve</button>
+          <button class="btn btn-sm btn-outline-primary" data-filter="web">Web</button>
+          <button class="btn btn-sm btn-outline-primary" data-filter="design">Dizajn</button>
+          <button class="btn btn-sm btn-outline-primary" data-filter="js">JavaScript</button>
+        </div>
+      </div>
+
+      <!-- Search (vizuelno lepše) -->
+      <div class="col-lg-6">
+        <input id="projectSearch" class="form-control" type="search" placeholder="Pretraga (opciono) – npr. tema, forma, filter" aria-label="Pretraga projekata">
+        <p class="text-muted small mt-2 mb-0">
+        </p>
+      </div>
+    </div>
+
+    <!-- Grid projekata -->
+    <div class="row g-4" id="projectsGrid">
+
+      <!-- WEB -->
+      <div class="col-md-6 col-lg-4 project-card" data-category="web" data-title="portfolio multipage">
+        <div class="card h-100">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <h2 class="h5 fw-bold mb-0">Portfolio (Multi-page)</h2>
+              <span class="badge text-bg-light border">WEB</span>
+            </div>
+            <p class="text-muted mt-3 mb-3">
+              Struktura projekta sa 5 stranica, zajednički CSS/JS, navigacija i footer.
+            </p>
+            <ul class="text-muted mb-0 mt-auto">
+              <li>Semantički HTML</li>
+              <li>Bootstrap grid</li>
+              <li>Uredna struktura foldera</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- JS -->
+      <div class="col-md-6 col-lg-4 project-card" data-category="js" data-title="tema dark light toggle">
+        <div class="card h-100">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <h2 class="h5 fw-bold mb-0">Theme Toggle</h2>
+              <span class="badge text-bg-light border">JS</span>
+            </div>
+            <p class="text-muted mt-3 mb-3">
+              Light/Dark tema sa čuvanjem izbora u <code>localStorage</code>.
+            </p>
+            <ul class="text-muted mb-0 mt-auto">
+              <li>DOM + eventi</li>
+              <li>LocalStorage</li>
+              <li>Bolji kontrast teksta</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESIGN -->
+      <div class="col-md-6 col-lg-4 project-card" data-category="design" data-title="ui dizajn kartice tipografija">
+        <div class="card h-100">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <h2 class="h5 fw-bold mb-0">UI Komponente</h2>
+              <span class="badge text-bg-light border">DESIGN</span>
+            </div>
+            <p class="text-muted mt-3 mb-3">
+              Dosledan izgled dugmadi, kartica, tipografije i razmaka na svim stranicama.
+            </p>
+            <ul class="text-muted mb-0 mt-auto">
+              <li>Paleta boja</li>
+              <li>Hover efekti</li>
+              <li>Vizuelna doslednost</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- WEB -->
+      <div class="col-md-6 col-lg-4 project-card" data-category="web" data-title="responsive mobile tablet">
+        <div class="card h-100">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <h2 class="h5 fw-bold mb-0">Responsive Layout</h2>
+              <span class="badge text-bg-light border">WEB</span>
+            </div>
+            <p class="text-muted mt-3 mb-3">
+              Media queries + Bootstrap klase da sajt izgleda dobro na telefonu i desktopu.
+            </p>
+            <ul class="text-muted mb-0 mt-auto">
+              <li>Grid breakpoints</li>
+              <li>Fino podešavanje fonta</li>
+              <li>Prilagođen spacing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- JS -->
+      <div class="col-md-6 col-lg-4 project-card" data-category="js" data-title="filter projekti kategorije">
+        <div class="card h-100">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <h2 class="h5 fw-bold mb-0">Filter Projekata</h2>
+              <span class="badge text-bg-light border">JS</span>
+            </div>
+            <p class="text-muted mt-3 mb-3">
+              Dugmad filtriraju kartice po kategoriji (web/design/js) bez reload-a.
+            </p>
+            <ul class="text-muted mb-0 mt-auto">
+              <li>data-atributi</li>
+              <li>UI aktivno dugme</li>
+              <li>Prikaz/sakrivanje kartica</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- JS -->
+      <div class="col-md-6 col-lg-4 project-card" data-category="js" data-title="kontakt forma validacija">
+        <div class="card h-100">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <h2 class="h5 fw-bold mb-0">Kontakt Forma</h2>
+              <span class="badge text-bg-light border">JS</span>
+            </div>
+            <p class="text-muted mt-3 mb-3">
+              Validacija polja (ime, email, poruka) + prikaz poruka bez backenda.
+            </p>
+            <ul class="text-muted mb-0 mt-auto">
+              <li>Regex za email</li>
+              <li>Bootstrap validacija klase</li>
+              <li>Success poruka</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CTA -->
+    <div class="card mt-5">
+      <div class="card-body d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+          <h2 class="h5 fw-bold mb-1">Sledeći korak?</h2>
+          <p class="text-muted mb-0">Možeš videti formu uživo na Kontakt strani ili slike na Interesovanja.</p>
+        </div>
+        <div class="d-flex gap-2">
+          <a class="btn btn-primary" href="contact.html">Kontakt</a>
+          <a class="btn btn-outline-primary" href="hobbies.html">Interesovanja</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-top">
+    <div class="container py-4 d-flex flex-wrap justify-content-between gap-2">
+      <span class="text-muted small">© <span id="year"></span> Ivan Ložajić &amp; Petar Tonić</span>
+      <span class="text-muted small">Projekti</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+
+  <!-- (Opciono) mini JS za pretragu - radi bez menjanja main.js -->
+  <script>
+    (function () {
+      const input = document.getElementById("projectSearch");
+      const cards = document.querySelectorAll(".project-card");
+      if (!input || !cards.length) return;
+
+      input.addEventListener("input", function () {
+        const q = input.value.trim().toLowerCase();
+        cards.forEach(card => {
+          const text = (card.getAttribute("data-title") || card.innerText).toLowerCase();
+          card.style.display = text.includes(q) ? "" : "none";
+        });
+      });
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+</body>
+</html>
